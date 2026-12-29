@@ -13,3 +13,8 @@ def test_score_endpoint():
     )
     assert response.status_code == 200
     assert response.json()["missing"] == ["docker"]
+
+
+def test_home_page():
+    assert client.get("/").status_code == 200
+

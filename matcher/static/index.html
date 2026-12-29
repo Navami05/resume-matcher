@@ -1,0 +1,38 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume Job Matcher</title>
+<style>
+  body { font-family: system-ui; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
+  textarea, input, button { width: 100%; box-sizing: border-box; margin: .5rem 0; padding: .6rem; }
+  pre { white-space: pre-wrap; }
+</style>
+<h1>Resume Job Matcher</h1>
+<form id="form">
+  <label>Resume (PDF or TXT)
+    <input type="file" name="resume" accept=".pdf,.txt" required>
+  </label>
+  <label>Job description
+    <textarea name="job" rows="10" required></textarea>
+  </label>
+  <button>Score my resume</button>
+</form>
+<pre id="out"></pre>
+<script>
+  const form = document.getElementById("form");
+  const out = document.getElementById("out");
+
+  form.onsubmit = async (event) => {
+    event.preventDefault();
+    out.textContent = "Scoring...";
+    try {
+      const res = await fetch("/score", { method: "POST", body: new FormData(form) });
+      const data = await res.json();
+      out.textContent = res.ok
+        ? `Score: ${data.score}/100\nMatched: ${data.matched.join(", ") || "none"}\nMissing: ${data.missing.join(", ") || "none"}`
+        : `Error: ${JSON.stringify(data.detail)}`;
+    } catch {
+      out.textContent = "Request failed. Is the server running?";
+    }
+  };
+</script>

@@ -1,13 +1,18 @@
 from io import BytesIO
+from pathlib import Path
 from typing import Annotated
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi.responses import FileResponse
 from pypdf import PdfReader
 
 from matcher.scorer import score
 
 app = FastAPI(title="Resume Job Matcher")
 
+@app.get("/")
+def home():
+    return FileResponse(Path(__file__).parent / "static" / "index.html")
 
 @app.post("/score")
 def score_resume(

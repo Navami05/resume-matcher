@@ -16,3 +16,6 @@ resume-match = "matcher.cli:main"
 
 [tool.setuptools]
 packages = ["matcher"]
+
+[tool.setuptools.package-data]
+matcher = ["static/*.html"]
