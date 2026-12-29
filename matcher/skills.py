@@ -14,6 +14,13 @@ SKILLS = {
     "git": ["git"],
     "linux": ["linux"],
     "machine learning": ["machine learning"],
+    "software development": ["software development", "software solutions", "developed software"],
+    "software design": ["software design", "solution design", "system design", "design, development"],
+    "testing": ["testing", "unit tests", "pytest"],
+    "problem solving": ["problem solving", "problem-solving"],
+    "teamwork": ["teamwork", "collaboration", "collaborated", "collaboratively", "team player"],
+    "requirements analysis": ["business requirements", "requirements analysis", "requirement gathering"],
+    "artificial intelligence": ["artificial intelligence", "ai", "generative ai"],
 }
 
 

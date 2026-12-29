@@ -6,10 +6,13 @@ build-backend = "setuptools.build_meta"
 name = "resume-matcher"
 version = "0.1.0"
 requires-python = ">=3.11"
-dependencies = ["scikit-learn"]
+dependencies = ["scikit-learn", "fastapi", "uvicorn", "python-multipart", "pypdf"]
 
 [project.optional-dependencies]
-dev = ["pytest", "pytest-cov", "ruff"]
+dev = ["pytest", "pytest-cov", "ruff", "httpx"]
+
+[project.scripts]
+resume-match = "matcher.cli:main"
 
 [tool.setuptools]
 packages = ["matcher"]
